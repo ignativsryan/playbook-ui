@@ -1,0 +1,4 @@
+interface:
+  display_name: "BlackBerry PlayBook UI"
+  short_description: "Design and review tablet UI with the PlayBook 2.1 guide"
+  default_prompt: "Use $playbook-ui to review this screen against the BlackBerry PlayBook 2.1 UI guidelines and recommend specific fixes."
