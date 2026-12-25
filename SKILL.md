@@ -52,6 +52,19 @@ Show validation near the field. Apply settings immediately when appropriate. Res
 
 For work lasting over two seconds, show accurate progress when measurable and an activity indicator when duration is unknown. Describe the current operation or stage briefly in sentence case.
 
+### Activity and motion
+
+The [PlayBook 2.1 guide, pp. 29–30](https://developer.blackberry.com/devzone/files/design/playbook/UI_Guidelines_BlackBerry_PlayBook_Tablet_2_1.pdf#page=29) places a small ring beside the Wi-Fi scan and a progress bar beside a measured download. Keep the indicator noninteractive. Put any pause, retry or cancel action on a separate target.
+
+For an indeterminate operation, follow [BlackBerry's PlayBook bbUI.js implementation](https://github.com/blackberry/bbUI.js/blob/master/src/playbook/js/_bbPlayBook_activityIndicator.js). Draw a rounded half-ring fading from transparent to the highlight color. Rotate it linearly once per 0.8 seconds, repeating while work is in progress. The toolkit uses small, medium and large widths of 21, 46 and 93 CSS pixels. These are toolkit examples, not required physical sizes for every platform.
+
+**Host adaptations**
+
+- Use the small ring inline with a short stage label. Reserve its footprint so text and actions stay still. Keep the product mark stationary.
+- Drive stages from real events. A spinning icon shows pending work. If updates stop, identify the wait plainly and keep cancellation reachable. Avoid invented percentages. Stop the loop on completion, error, cancellation and removal.
+- With reduced motion, keep a static indicator and readable stage text. Expose stage changes to assistive technology without announcing each frame or second.
+- Check the rendered transition in light and dark themes, at normal and reduced motion. Verify a slow operation, a quick completion, cancellation and a retry. Record any untested states.
+
 ## Application icons (p. 32)
 
 For a PlayBook launcher icon, export an 86 × 86 px RGB PNG at 72 ppi. The device will not display icons larger than 90 × 90 px. Keep the main subject within 77 × 77 px, with only accessories extending into the buffer. Align the image base 2 px above the canvas bottom. The system supplies the base shadow. Use a head-on, unrotated perspective, centered overhead lighting and a 20 px corner radius for rounded rectangles. Compare the visible subject and baseline next to neighboring icons. These dimensions apply to launcher artwork only.
